@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KGL - Enterprise Produce Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <div class="logo-modern"><div class="logo-inner">K</div></div>
+        <div class="title-group">
+          <h1>Karibu Groceries<span>LTD</span></h1>
+          <p>Wholesale Produce System</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="darkModeToggle" class="btn-secondary">🌙 Mode</button>
+        <div id="sessionInfo" class="user-badge">Verifying...</div>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <nav>
+      <div class="nav-links">
+        <a href="#procurement" id="nav-procurement">Procurement</a>
+        <a href="#sales" id="nav-sales">Sales</a>
+        <a href="#credit" id="nav-credit">Credit Sales</a>
+        <a href="#directorReport">Reports</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div
+        id="stockAlerts"
+        style="display: none; grid-column: 1 / -1; margin-bottom: 1rem"
+      >
+        <div
+          class="card"
+          style="
+            border-left: 5px solid #d32f2f;
+            background: #ffebee;
+            padding: 1rem;
+          "
+        >
+          <p style="margin: 0; font-weight: 700; color: #b71c1c">
+            ⚠️ STOCK ALERT: <span id="alertMessage"></span>
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="hero-banner"
+        style="
+          grid-column: 1 / -1;
+          height: 120px;
+          overflow: hidden;
+          border-radius: 12px;
+          position: relative;
+          border: 1px solid var(--input-border);
+          margin-bottom: 0.5rem;
+        "
+      >
+        <img
+          src="https://acsa-ug.org/wordpress/wp-content/uploads/2021/11/bean-varieties.jpg"
+          style="
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            filter: brightness(0.75);
+          "
+        />
+        <div
+          style="
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+          "
+        >
+          KGL Warehouse Operations
+        </div>
+      </div>
+
+      <div style="grid-column: 1 / -1; margin-bottom: 1rem">
+        <input
+          type="text"
+          id="globalSearch"
+          onkeyup="filterForms()"
+          placeholder="🔍 Quick find a form (e.g., 'credit')..."
+          class="form-search"
+          style="
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+          "
+        />
+      </div>
+
+      <form id="procurement" class="card">
+        <div class="card-header">
+          <h2>Produce Procurement</h2>
+          <span class="role-tag">Manager Only</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Branch</label>
+            <select name="branch" required>
+              <option value="Maganjo">Maganjo</option>
+              <option value="Matugga">Matugga</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Produce Name</label>
+            <select name="produceName" required>
+              <option value="Beans">Beans</option>
+              <option value="Grain Maize">Grain Maize</option>
+              <option value="Cow Peas">Cow Peas</option>
+              <option value="G-nuts">Groundnuts (G-nuts)</option>
+              <option value="Soybeans">Soybeans</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Produce Type</label
+            ><input
+              type="text"
+              name="produceType"
+              required
+              pattern="[A-Za-z ]{2,}"
+              placeholder="e.g. Legumes"
+            />
+          </div>
+          <div class="field">
+            <label>Date</label><input type="date" name="date" required />
+          </div>
+          <div class="field">
+            <label>Time</label><input type="time" name="time" required />
+          </div>
+          <div class="field">
+            <label>Tonnage (kg)</label
+            ><input type="number" name="tonnage" required min="100" />
+          </div>
+          <div class="field">
+            <label>Cost (UGX)</label
+            ><input type="number" name="cost" required min="10000" />
+          </div>
+          <div class="field">
+            <label>Dealer Name</label
+            ><input type="text" name="dealerName" required minlength="2" />
+          </div>
+          <div class="field">
+            <label>Dealer Contact</label
+            ><input
+              type="tel"
+              name="dealerContact"
+              required
+              pattern="^07[0-9]{8}$"
+            />
+          </div>
+          <div class="field">
+            <label>Selling Price (per kg)</label
+            ><input type="number" name="sellingPrice" required min="500" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Record Procurement</button>
+      </form>
+
+      <form id="sales" class="card">
+        <div class="card-header"><h2>Produce Sales (Cash)</h2></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Produce Name</label
+            ><input type="text" name="produceName" required />
+          </div>
+          <div class="field">
+            <label>Tonnage Sold (kg)</label
+            ><input type="number" name="tonnageSold" required min="1" />
+          </div>
+          <div class="field">
+            <label>Amount Paid (UGX)</label
+            ><input type="number" name="amountPaid" required min="10000" />
+          </div>
+          <div class="field">
+            <label>Buyer Name</label
+            ><input type="text" name="buyerName" required minlength="2" />
+          </div>
+          <div class="field">
+            <label>Agent Name</label
+            ><input type="text" name="salesAgentName" required minlength="2" />
+          </div>
+          <div class="field">
+            <label>Date & Time</label
+            ><input type="datetime-local" name="dateTime" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Record Sale</button>
+      </form>
+
+      <form id="credit" class="card">
+        <div class="card-header"><h2>Credit Sale Record</h2></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Buyer Name</label
+            ><input type="text" name="buyerName" required minlength="2" />
+          </div>
+          <div class="field">
+            <label>National ID (NIN)</label
+            ><input
+              type="text"
+              name="nin"
+              id="ninInput"
+              required
+              maxlength="14"
+            />
+          </div>
+          <div class="field">
+            <label>Produce Name</label
+            ><input type="text" name="produceName" required />
+          </div>
+          <div class="field">
+            <label>Produce Type</label
+            ><input type="text" name="produceType" required />
+          </div>
+          <div class="field">
+            <label>Tonnage (kg)</label
+            ><input type="number" name="tonnage" required />
+          </div>
+          <div class="field">
+            <label>Amount Due (UGX)</label
+            ><input type="number" name="amountDue" required min="10000" />
+          </div>
+          <div class="field">
+            <label>Location</label
+            ><input type="text" name="location" required minlength="2" />
+          </div>
+          <div class="field">
+            <label>Contact</label
+            ><input type="tel" name="contact" required pattern="^07[0-9]{8}$" />
+          </div>
+          <div class="field">
+            <label>Date of Dispatch</label
+            ><input type="date" name="dispatchDate" required />
+          </div>
+          <div class="field">
+            <label>Due Date</label><input type="date" name="dueDate" required />
+          </div>
+          <div class="field">
+            <label>Agent Name</label
+            ><input type="text" name="salesAgentName" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Record Credit Sale</button>
+      </form>
+
+      <div id="directorReport" class="card report-card" style="display: none">
+        <div class="card-header">
+          <h2>Director's Aggregated Report</h2>
+          <button
+            onclick="printReport()"
+            class="btn-secondary"
+            style="background: var(--primary)"
+          >
+            🖨️ Print PDF
+          </button>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-card">
+            <span>Total Cash</span>
+            <div class="stat-value">UGX <span id="totalCash">0</span></div>
+          </div>
+          <div class="stat-card">
+            <span>Total Credit</span>
+            <div class="stat-value">UGX <span id="totalCredit">0</span></div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Produce</th>
+              <th>Branch</th>
+              <th>Stock (kg)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="success-overlay">
+      <svg
+        class="checkmark"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 52 52"
+      >
+        <circle
+          cx="26"
+          cy="26"
+          r="25"
+          fill="none"
+          stroke="#1b5e20"
+          stroke-width="2"
+        />
+        <path
+          fill="none"
+          stroke="#1b5e20"
+          stroke-width="5"
+          d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        />
+      </svg>
+    </div>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

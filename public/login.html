@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login | Karibu Groceries LTD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Specific styles for the login layout */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .login-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .login-card {
+        width: 100%;
+        max-width: 400px;
+        animation: fadeIn 0.5s ease-out;
+        /* Added this so the image doesn't overlap the card's rounded corners */
+        overflow: hidden;
+      }
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .login-header .logo-modern {
+        margin: 0 auto 1rem;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <div class="logo-modern"><div class="logo-inner">K</div></div>
+        <div class="title-group">
+          <h1>Karibu Groceries<span>LTD</span></h1>
+          <p>Wholesale Management System</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="darkModeToggle" class="btn-secondary">🌙 Mode</button>
+      </div>
+    </header>
+
+    <div class="login-container">
+      <div class="card login-card">
+        <div class="hero-image-container">
+          <img
+            src="https://acsa-ug.org/wordpress/wp-content/uploads/2021/11/bean-varieties.jpg"
+            alt="Bean Varieties"
+            style="width: 100%; height: 200px; object-fit: cover"
+          />
+        </div>
+        <div class="login-header" style="padding: 1.5rem 1.5rem 0">
+          <h2>Welcome Back</h2>
+          <p style="font-size: 0.85rem; color: var(--text); opacity: 0.7">
+            Please enter your credentials to access the portal
+          </p>
+        </div>
+
+        <form id="loginForm" style="padding: 0 1.5rem 1.5rem">
+          <div class="field">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              placeholder="Enter your username"
+            />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 20px">
+            Secure Login
+          </button>
+        </form>
+
+        <div
+          style="
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text);
+            opacity: 0.6;
+          "
+        >
+          Authorized Personnel Only
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Karibu Groceries LTD | Secure Enterprise Access</p>
+    </footer>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
